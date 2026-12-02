@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -91,6 +90,9 @@
     .form-group input, .form-group select { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; background: #ffffff; color: var(--text); }
     .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 0 2px rgba(71,85,105,0.15); }
     .hint { font-size: 0.73rem; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+    /* 千分位金額輸入框專屬微調 */
+    .money-input { font-variant-numeric: tabular-nums; font-weight: 500; }
 
     /* 舊制子區塊樣式 */
     .old-sys-box {
@@ -253,7 +255,7 @@
 
     .goal-inputs-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1.2fr 0.9fr 1.4fr;
+      grid-template-columns: 1.4fr 1.2fr 0.9fr 1.2fr;
       gap: 10px;
       align-items: center;
     }
@@ -389,11 +391,11 @@
           </div>
         </div>
         <div class="form-group" style="background: var(--card-sub); border: 1px solid var(--border); padding: 8px 10px; border-radius: 6px; margin-bottom: 0;">
-          <label style="color: var(--secondary); display: flex; justify-content: space-between;">
-            <span>📈 預估年化通貨膨脹率（%）</span>
+          <label style="color: var(--secondary); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px;">
+            <span>📈 預估年化通貨膨脹率（%）（預設 2.3%，為台灣近一年平均通膨率基準）</span>
             <span id="inflationFactorText" style="font-weight: normal; color: var(--muted); font-size: 0.74rem;"></span>
           </label>
-          <input type="number" id="inflationRate" value="2.0" step="0.1" min="0" max="10" />
+          <input type="number" id="inflationRate" value="2.3" step="0.1" min="0" />
           <div class="hint" id="ageSummaryHint">距退休尚有 27 年；退休後生活約 20 年。</div>
         </div>
       </div>
@@ -404,12 +406,12 @@
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
           <div class="form-group">
             <label>現有存款儲蓄（現值元）</label>
-            <input type="number" id="currSavings" value="500000" step="50000" />
+            <input type="text" inputmode="numeric" class="money-input" id="currSavings" value="500,000" />
             <div class="hint">預設年化 1.5% 定存利率。</div>
           </div>
           <div class="form-group">
             <label>現有投資資產（現值元）</label>
-            <input type="number" id="currInvest" value="1000000" step="50000" />
+            <input type="text" inputmode="numeric" class="money-input" id="currInvest" value="1,000,000" />
             <div class="hint">股票、ETF、基金現值。</div>
           </div>
         </div>
@@ -418,8 +420,8 @@
             <span>📊 既有投資預期年化報酬率（%）</span>
             <span id="currAssetFutureValText" style="font-weight: 700; color: var(--success); font-size: 0.8rem;"></span>
           </label>
-          <input type="number" id="currInvestRate" value="6.0" step="0.5" min="0" max="15" />
-          <div class="hint" style="color: #166534;">退休前以此報酬率複利累積，直接折抵應備總缺口。</div>
+          <input type="number" id="currInvestRate" value="6.0" step="0.5" min="0" />
+          <div class="hint" style="color: #166534;">退休前以此報酬率複利累積（不設上限），直接折抵應備總缺口。</div>
         </div>
       </div>
 
@@ -442,7 +444,7 @@
           </div>
           <div class="form-group">
             <label>公教離職月本俸（元）</label>
-            <input type="number" id="govSalary" value="45000" step="1000" />
+            <input type="text" inputmode="numeric" class="money-input" id="govSalary" value="45,000" />
           </div>
         </div>
 
@@ -453,7 +455,7 @@
           </div>
           <div class="form-group">
             <label>預期月基本生活費（現值元）</label>
-            <input type="number" id="targetCost" value="50000" step="1000" />
+            <input type="text" inputmode="numeric" class="money-input" id="targetCost" value="50,000" />
           </div>
         </div>
 
@@ -467,7 +469,7 @@
             </div>
             <div class="form-group" style="margin-bottom: 8px;">
               <label>勞保平均投保薪資</label>
-              <input type="number" id="labSalary" value="45800" max="45800" step="100" />
+              <input type="text" inputmode="numeric" class="money-input" id="labSalary" value="45,800" />
               <div class="hint">最高上限 45,800 元</div>
             </div>
           </div>
@@ -481,7 +483,7 @@
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
             <div class="form-group" style="margin-bottom: 0;">
               <label>勞退新制月提繳工資</label>
-              <input type="number" id="labPenSalary" value="50000" max="150000" step="5000" />
+              <input type="text" inputmode="numeric" class="money-input" id="labPenSalary" value="50,000" />
               <div class="hint" id="labPenCapHint">最高第62級：150,000 元</div>
             </div>
             <div class="form-group" style="margin-bottom: 0;">
@@ -494,7 +496,7 @@
           </div>
         </div>
 
-        <!-- 【新增】：勞退舊制保留年資（勞基法第55條） -->
+        <!-- 勞退舊制保留年資（勞基法第55條） -->
         <div class="old-sys-box" style="margin-bottom: 0;">
           <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; color: var(--primary); cursor: pointer;">
             <input type="checkbox" id="enableOldLabPen" style="width: 16px; height: 16px; accent-color: var(--secondary);" />
@@ -509,7 +511,7 @@
               </div>
               <div class="form-group" style="margin-bottom: 0;">
                 <label>退休前6個月平均工資</label>
-                <input type="number" id="oldLabAvgWage" value="60000" step="1000" />
+                <input type="text" inputmode="numeric" class="money-input" id="oldLabAvgWage" value="60,000" />
                 <div class="hint">無15萬上限，最高45基數</div>
               </div>
             </div>
@@ -602,7 +604,7 @@
             <div class="result-label" style="color: var(--success); font-weight: 700;">💰 既有資產滾存終值折抵</div>
             <div class="result-val" id="valCapAssetOffset" style="color: var(--success); font-weight: 800;">-$0</div>
           </div>
-          <!-- 【新增】：舊制一次性退休金折抵（勞保舊制 + 勞退舊制） -->
+          <!-- 舊制一次性退休金折抵（勞保舊制 + 勞退舊制） -->
           <div class="result-item" id="rowOldLumpOffset" style="display: none; background: #fefce8; padding: 6px 10px; border-radius: 6px; margin-top: 4px; border: 1px solid #fef08a;">
             <div class="result-label" style="color: #854d0e; font-weight: 700;" id="lblOldLumpOffset">🏛️ 舊制一次請領退休金折抵</div>
             <div class="result-val" id="valCapOldLumpOffset" style="color: #854d0e; font-weight: 800;">-$0</div>
@@ -636,7 +638,7 @@
         <div>
           <div class="form-group">
             <label>每年旅遊預算（今日現值）</label>
-            <input type="number" id="tourAnnual" value="150000" step="10000" />
+            <input type="text" inputmode="numeric" class="money-input" id="tourAnnual" value="150,000" />
           </div>
           <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8px;">
             <div class="form-group" style="margin-bottom: 0;">
@@ -668,7 +670,7 @@
         <div>
           <div class="form-group">
             <label>每月看護/機構預算（今日現值）</label>
-            <input type="number" id="ltcMonthly" value="40000" step="5000" />
+            <input type="text" inputmode="numeric" class="money-input" id="ltcMonthly" value="40,000" />
           </div>
           <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8px;">
             <div class="form-group" style="margin-bottom: 0;">
@@ -701,7 +703,7 @@
         <div>
           <div class="form-group" style="margin-bottom: 0;">
             <label>自費高額醫療專款（今日現值）</label>
-            <input type="number" id="medFixed" value="1500000" step="100000" />
+            <input type="text" inputmode="numeric" class="money-input" id="medFixed" value="1,500,000" />
             <div class="hint" style="margin-top: 6px;">因應自費標靶、達文西手術、高額自費醫材與新式療法專款。</div>
           </div>
         </div>
@@ -737,7 +739,7 @@
     </div>
   </div>
 
-  <!-- 核心儀表板：退休前定期定額投入與複利成長軌跡 -->
+  <!-- 核心儀表板：退休前定期定額投入與複利成長軌跡（最高支援至 20% 報酬率） -->
   <div class="dashboard-full">
     <div class="card-title">
       <span>6. 退休前每月定期定額投入試算與資產成長軌跡</span>
@@ -748,7 +750,7 @@
       <!-- 左側：情境按鈕與滑桿控制 -->
       <div>
         <div style="font-size: 0.84rem; color: var(--muted); margin-bottom: 10px;">
-          點選以下情境卡片或拖曳下方滑桿，即刻套用年化報酬率精算：
+          點選以下情境卡片或拖曳下方滑桿（最高 20%），即刻套用年化報酬率精算：
         </div>
         
         <div class="scenarios-grid">
@@ -776,10 +778,10 @@
 
         <div style="background: var(--card-sub); padding: 14px; border-radius: 8px; border: 1px solid var(--border);">
           <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; font-weight: 600;">
-            <span>自訂退休定期定額報酬率：<strong id="customRateDisplay" style="color: var(--secondary); font-size: 0.96rem;">6.0%</strong></span>
+            <span>自訂退休定期定額報酬率（0%~20%）：<strong id="customRateDisplay" style="color: var(--secondary); font-size: 0.96rem;">6.0%</strong></span>
             <span>退休每月需投入：<strong id="customPmtDisplay" style="color: var(--danger); font-size: 1.12rem;">$0</strong></span>
           </div>
-          <input type="range" id="customRateSlider" min="0" max="12" step="0.5" value="6" style="width: 100%; margin-top: 10px; cursor: pointer;" />
+          <input type="range" id="customRateSlider" min="0" max="20" step="0.5" value="6" style="width: 100%; margin-top: 10px; cursor: pointer;" />
         </div>
 
         <div class="rule-note">
@@ -800,12 +802,12 @@
     </div>
   </div>
 
-  <!-- 【放置最下方】：7. 🎯 人生多元中短期目標加速器 -->
+  <!-- 【放置最下方】：7. 🎯 人生多元中短期目標加速器（自由輸入年化報酬率＋金額千分點） -->
   <div class="goals-wrapper">
     <div class="goals-top-bar">
       <div>
         <span style="font-size: 1.02rem; font-weight: 800; color: var(--primary);">7. 🎯 人生多元中短期目標加速器</span>
-        <span style="font-size: 0.8rem; color: var(--muted); margin-left: 8px;">（自訂頭期款、一桶金、換車、留學等客觀理財配置試算）</span>
+        <span style="font-size: 0.8rem; color: var(--muted); margin-left: 8px;">（自訂頭期款、一桶金、換車、留學等目標，支援自由輸入預期年化報酬率）</span>
       </div>
       <button class="btn-add-goal" onclick="addNewGoalCard()">
         <span>➕ 新增人生目標</span>
@@ -830,20 +832,15 @@
           </div>
           <div class="form-group" style="margin-bottom: 0;">
             <label>目標金額（元）</label>
-            <input type="number" class="goal-target" value="2500000" step="100000" oninput="calculateAll()" />
+            <input type="text" inputmode="numeric" class="money-input goal-target" value="2,500,000" />
           </div>
           <div class="form-group" style="margin-bottom: 0;">
             <label>達成年限（年）</label>
             <input type="number" class="goal-years" value="5" min="1" max="30" step="1" oninput="calculateAll()" />
           </div>
           <div class="form-group" style="margin-bottom: 0;">
-            <label>投資儲蓄配置</label>
-            <select class="goal-rate" onchange="calculateAll()">
-              <option value="0.00">0% 純存款 (無息儲蓄)</option>
-              <option value="0.03">3% 保守型理財配置</option>
-              <option value="0.05" selected>5% 穩健型股債配置</option>
-              <option value="0.07">7% 積極型指數投資</option>
-            </select>
+            <label>預期年化報酬率（%）</label>
+            <input type="number" class="goal-rate" value="5.0" min="0" step="0.5" oninput="calculateAll()" />
           </div>
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; background: var(--card-sub); padding: 8px 12px; border-radius: 6px; flex-wrap: wrap; gap: 6px;">
@@ -870,20 +867,15 @@
           </div>
           <div class="form-group" style="margin-bottom: 0;">
             <label>目標金額（元）</label>
-            <input type="number" class="goal-target" value="1000000" step="100000" oninput="calculateAll()" />
+            <input type="text" inputmode="numeric" class="money-input goal-target" value="1,000,000" />
           </div>
           <div class="form-group" style="margin-bottom: 0;">
             <label>達成年限（年）</label>
             <input type="number" class="goal-years" value="3" min="1" max="30" step="1" oninput="calculateAll()" />
           </div>
           <div class="form-group" style="margin-bottom: 0;">
-            <label>投資儲蓄配置</label>
-            <select class="goal-rate" onchange="calculateAll()">
-              <option value="0.00">0% 純存款 (無息儲蓄)</option>
-              <option value="0.03">3% 保守型理財配置</option>
-              <option value="0.05">5% 穩健型股債配置</option>
-              <option value="0.07" selected>7% 積極型指數投資</option>
-            </select>
+            <label>預期年化報酬率（%）</label>
+            <input type="number" class="goal-rate" value="7.0" min="0" step="0.5" oninput="calculateAll()" />
           </div>
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; background: var(--card-sub); padding: 8px 12px; border-radius: 6px; flex-wrap: wrap; gap: 6px;">
@@ -950,6 +942,31 @@
   let lineChart = null;
   let goalIdCounter = 3;
 
+  // 【千分位格式化與讀取解析工具】
+  function parseMoneyInput(el) {
+    if (!el) return 0;
+    const rawStr = String(el.value).replace(/,/g, '').trim();
+    const num = parseFloat(rawStr);
+    return isNaN(num) ? 0 : num;
+  }
+
+  function formatInputThousands(el) {
+    if (!el) return;
+    const rawDigits = String(el.value).replace(/[^\d]/g, '');
+    if (rawDigits === '') {
+      el.value = '';
+      return;
+    }
+    el.value = parseInt(rawDigits, 10).toLocaleString('en-US');
+  }
+
+  function setMoneyInputValue(id, val) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const num = parseFloat(String(val).replace(/,/g, ''));
+    el.value = isNaN(num) ? '0' : Math.round(num).toLocaleString('en-US');
+  }
+
   function formatMoney(num) {
     return '$' + Math.round(Math.max(0, num)).toLocaleString('zh-TW');
   }
@@ -963,7 +980,7 @@
     return targetFV * (r / (Math.pow(1 + r, n) - 1));
   }
 
-  // 【勞保舊制一次請領月數計算】：前15年每年1個月，超過15年每年2個月，上限45個月
+  // 勞保舊制一次請領月數計算
   function calcOldLabInsMonths(years) {
     if (years <= 0) return 0;
     let months = 0;
@@ -975,7 +992,7 @@
     return Math.min(45, months);
   }
 
-  // 【勞退舊制基數計算（勞基法第55條）】：未滿半年算半年，滿半年算一年；前15年每年2基數，第16年起每年1基數，上限45基數
+  // 勞退舊制基數計算（勞基法第55條）
   function calcOldLabPenUnits(years) {
     if (years <= 0) return 0;
     const intYears = Math.floor(years);
@@ -996,7 +1013,19 @@
     return Math.min(45, units);
   }
 
-  // 動態新增人生目標卡片
+  // 綁定千分位輸入框事件
+  function bindMoneyInputEvents(el) {
+    el.addEventListener('input', function() {
+      formatInputThousands(this);
+      calculateAll();
+    });
+    el.addEventListener('change', function() {
+      formatInputThousands(this);
+      calculateAll();
+    });
+  }
+
+  // 動態新增人生目標卡片（自由輸入報酬率＋千分位金額）
   function addNewGoalCard() {
     const container = document.getElementById('goalsContainer');
     const newId = 'goal-item-' + goalIdCounter;
@@ -1018,20 +1047,15 @@
           </div>
           <div class="form-group" style="margin-bottom: 0;">
             <label>目標金額（元）</label>
-            <input type="number" class="goal-target" value="1000000" step="100000" oninput="calculateAll()" />
+            <input type="text" inputmode="numeric" class="money-input goal-target" value="1,000,000" />
           </div>
           <div class="form-group" style="margin-bottom: 0;">
             <label>達成年限（年）</label>
             <input type="number" class="goal-years" value="5" min="1" max="30" step="1" oninput="calculateAll()" />
           </div>
           <div class="form-group" style="margin-bottom: 0;">
-            <label>投資儲蓄配置</label>
-            <select class="goal-rate" onchange="calculateAll()">
-              <option value="0.00">0% 純存款 (無息儲蓄)</option>
-              <option value="0.03">3% 保守型理財配置</option>
-              <option value="0.05" selected>5% 穩健型股債配置</option>
-              <option value="0.07">7% 積極型指數投資</option>
-            </select>
+            <label>預期年化報酬率（%）</label>
+            <input type="number" class="goal-rate" value="5.0" min="0" step="0.5" oninput="calculateAll()" />
           </div>
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; background: var(--card-sub); padding: 8px 12px; border-radius: 6px; flex-wrap: wrap; gap: 6px;">
@@ -1044,6 +1068,10 @@
     `;
 
     container.insertAdjacentHTML('beforeend', html);
+    const newCard = document.getElementById(newId);
+    const newMoneyInput = newCard.querySelector('.money-input');
+    if (newMoneyInput) bindMoneyInputEvents(newMoneyInput);
+
     goalIdCounter++;
     calculateAll();
   }
@@ -1170,7 +1198,6 @@
     document.getElementById('cardLTC').classList.toggle('disabled', !ltcOn);
     document.getElementById('cardMed').classList.toggle('disabled', !medOn);
 
-    // 勞退舊制展開顯示切換
     const oldLabPenOn = document.getElementById('enableOldLabPen').checked;
     document.getElementById('oldLabPenBody').style.display = oldLabPenOn ? 'block' : 'none';
   }
@@ -1195,8 +1222,9 @@
       `距退休尚有 ${yearsToInvest} 年；退休後生活規劃 ${yearsInRetire} 年（${retAge} 歲至 ${lifeExp} 歲）。`;
     document.getElementById('yearsToInvestBadge').innerText = `投入期：${yearsToInvest} 年`;
 
-    const currSavings = parseFloat(document.getElementById('currSavings').value) || 0;
-    const currInvest = parseFloat(document.getElementById('currInvest').value) || 0;
+    // 千分位金額解析
+    const currSavings = parseMoneyInput(document.getElementById('currSavings'));
+    const currInvest = parseMoneyInput(document.getElementById('currInvest'));
     const currInvestRate = (parseFloat(document.getElementById('currInvestRate').value) || 0) / 100;
 
     const savingsFV = currSavings * Math.pow(1 + 0.015, yearsToInvest);
@@ -1211,14 +1239,14 @@
     const yLab = parseFloat(document.getElementById('yearsLab').value) || 0;
     const totalYears = yGov + yNat + yLab;
 
-    const sGov = parseFloat(document.getElementById('govSalary').value) || 0;
-    const rawLabSalary = parseFloat(document.getElementById('labSalary').value) || 0;
-    const rawLabPenSalary = parseFloat(document.getElementById('labPenSalary').value) || 0;
+    const sGov = parseMoneyInput(document.getElementById('govSalary'));
+    const rawLabSalary = parseMoneyInput(document.getElementById('labSalary'));
+    const rawLabPenSalary = parseMoneyInput(document.getElementById('labPenSalary'));
     const rateLabPen = parseFloat(document.getElementById('labRate').value) || 0.06;
 
-    // 【法規上限強制封頂】
-    const sLab = Math.min(rawLabSalary, 45800); // 勞保最高第11級 45,800
-    const sLabPen = Math.min(rawLabPenSalary, 150000); // 勞退最高第62級 150,000
+    // 法規上限強制封頂
+    const sLab = Math.min(rawLabSalary, 45800);
+    const sLabPen = Math.min(rawLabPenSalary, 150000);
 
     const labPenHintEl = document.getElementById('labPenCapHint');
     if (rawLabPenSalary > 150000) {
@@ -1231,14 +1259,14 @@
       labPenHintEl.style.fontWeight = 'normal';
     }
 
-    const targetMonthlyToday = parseFloat(document.getElementById('targetCost').value) || 0;
+    const targetMonthlyToday = parseMoneyInput(document.getElementById('targetCost'));
     const targetMonthlyFuture = targetMonthlyToday * infFactor;
 
     document.getElementById('targetCostInflatedHint').innerText = 
       `換算退休時點實質所需月支出：約 ${formatMoney(targetMonthlyFuture)} /月`;
 
     let qualLogs = [];
-    let totalOldLumpSum = 0; // 舊制一次性領取總額（勞保舊制 + 勞退舊制）
+    let totalOldLumpSum = 0;
     let lumpSumLogs = [];
 
     // 1. 公教退撫月退
@@ -1277,7 +1305,6 @@
         qualLogs.push(`✕ 勞保年金：勞保未滿 15 年且併計國保亦未達標，無法按月請領。`);
       }
     } else {
-      // 勞保舊制一次請領
       document.getElementById('lblLabIns').innerText = '勞保老年給付 (改採舊制一次領)';
       labInsMonthly = 0;
       if (yLab > 0) {
@@ -1304,16 +1331,15 @@
       qualLogs.push(`✕ 勞退新制專戶：未滿 15 年僅能一次結清，不計入每月固定年金。`);
     }
 
-    // 【新增】：4-B 勞退舊制保留年資（勞基法第55條）
+    // 4-B 勞退舊制保留年資
     const enableOldLabPen = document.getElementById('enableOldLabPen').checked;
     let oldLabPenLump = 0;
     if (enableOldLabPen) {
       const oldY = parseFloat(document.getElementById('oldLabYears').value) || 0;
-      const oldWage = parseFloat(document.getElementById('oldLabAvgWage').value) || 0;
+      const oldWage = parseMoneyInput(document.getElementById('oldLabAvgWage'));
       if (oldY > 0 && oldWage > 0) {
         const units = calcOldLabPenUnits(oldY);
         oldLabPenLump = oldWage * units;
-        // 勞退舊制為雇主法定給付義務，非社會保險基金，即便開啟政府年金破產壓力測試仍予採計
         totalOldLumpSum += oldLabPenLump;
         lumpSumLogs.push(`勞退舊制 ${units} 基數 (${formatMoney(oldLabPenLump)})`);
         qualLogs.push(`✓ 勞退舊制保留年資：年資 ${oldY} 年依勞基法第55條計為 ${units} 個基數（最高45基數），可一次領 ${formatMoney(oldLabPenLump)}。`);
@@ -1327,7 +1353,7 @@
       qualLogs.push(`✓ 國民年金：${yNat} 年空窗年資，依法採 B 式計給。`);
     }
 
-    // 壓力測試介入（政府第一層社會保險歸零，含勞保新舊制）
+    // 壓力測試介入
     if (isStress) {
       govPenMonthly = 0;
       govInsMonthly = 0;
@@ -1379,22 +1405,22 @@
       badgeReplace.style.color = '#b91c1c';
     }
 
-    // 專項參數讀取
+    // 專項參數讀取（支援千分點）
     const enableTour = document.getElementById('enableTour').checked;
     const enableLTC = document.getElementById('enableLTC').checked;
     const enableMed = document.getElementById('enableMed').checked;
 
-    const tourAnnual = parseFloat(document.getElementById('tourAnnual').value) || 0;
+    const tourAnnual = parseMoneyInput(document.getElementById('tourAnnual'));
     const tourYears = parseFloat(document.getElementById('tourYears').value) || 10;
     document.getElementById('tourSummaryHint').innerText = `累計旅遊預備：共 ${tourYears} 年`;
     document.getElementById('lblCapTour').innerText = enableTour ? `樂活旅遊金儲備 (${tourYears}年)` : `樂活旅遊金 (未納入)`;
 
-    const ltcMonthly = parseFloat(document.getElementById('ltcMonthly').value) || 0;
+    const ltcMonthly = parseMoneyInput(document.getElementById('ltcMonthly'));
     const ltcYears = parseFloat(document.getElementById('ltcYears').value) || 7.5;
     document.getElementById('ltcSummaryHint').innerText = `預估長照總月數：${Math.round(ltcYears * 12)} 個月（${ltcYears} 年）`;
     document.getElementById('lblCapLTC').innerText = enableLTC ? `長期照顧專項金 (${ltcYears}年)` : `長期照顧專項金 (未納入)`;
 
-    const medFixed = parseFloat(document.getElementById('medFixed').value) || 0;
+    const medFixed = parseMoneyInput(document.getElementById('medFixed'));
     document.getElementById('lblCapMed').innerText = enableMed ? `醫療重症準備金` : `醫療重症準備金 (未納入)`;
 
     const capTour = enableTour ? (tourAnnual * tourYears * infFactor) : 0;
@@ -1425,7 +1451,6 @@
       }
     }
 
-    // 總折抵額 = 既有資產終值 + 舊制一次領總額
     const combinedCapitalOffset = totalExistingAssetFV + totalOldLumpSum;
     document.getElementById('valCapAssetOffset').innerText = '-' + formatMoney(totalExistingAssetFV);
     const finalTotalGapCapital = Math.max(0, rawCapitalGap - combinedCapitalOffset);
@@ -1498,6 +1523,7 @@
     }
   }
 
+  // 精算所有動態新增的人生目標（自由輸入報酬率 + 千分點金額）
   function calculateAllDynamicGoals() {
     const goalCards = document.querySelectorAll('.goal-card-item');
     let totalGoalsPmt = 0;
@@ -1505,9 +1531,10 @@
 
     goalCards.forEach(card => {
       const isChecked = card.querySelector('.goal-checkbox').checked;
-      const targetAmt = parseFloat(card.querySelector('.goal-target').value) || 0;
+      const targetAmt = parseMoneyInput(card.querySelector('.goal-target'));
       const years = parseFloat(card.querySelector('.goal-years').value) || 1;
-      const rate = parseFloat(card.querySelector('.goal-rate').value) || 0;
+      const ratePercent = parseFloat(card.querySelector('.goal-rate').value) || 0;
+      const rate = ratePercent / 100;
 
       const pmtVal = isChecked ? calcPMT(targetAmt, rate, years) : 0;
       
@@ -1516,7 +1543,7 @@
       
       if (isChecked) {
         pmtDisplayEl.innerText = formatMoney(pmtVal);
-        hintEl.innerText = `${years} 年內累積 ${formatMoney(targetAmt)}（年化 ${(rate * 100).toFixed(0)}%）`;
+        hintEl.innerText = `${years} 年內累積 ${formatMoney(targetAmt)}（年化 ${ratePercent.toFixed(1)}%）`;
         totalGoalsPmt += pmtVal;
         activeCount++;
         card.style.opacity = '1';
@@ -1585,8 +1612,8 @@
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
-    const currSavings = parseFloat(document.getElementById('currSavings').value) || 0;
-    const currInvest = parseFloat(document.getElementById('currInvest').value) || 0;
+    const currSavings = parseMoneyInput(document.getElementById('currSavings'));
+    const currInvest = parseMoneyInput(document.getElementById('currInvest'));
     const currInvestRate = (parseFloat(document.getElementById('currInvestRate').value) || 0) / 100;
 
     const labels = [];
@@ -1674,29 +1701,29 @@
       gender: document.getElementById('genderSelect').value,
       lifeExp: document.getElementById('lifeExp').value,
       inf: document.getElementById('inflationRate').value,
-      sav: document.getElementById('currSavings').value,
-      inv: document.getElementById('currInvest').value,
+      sav: parseMoneyInput(document.getElementById('currSavings')),
+      inv: parseMoneyInput(document.getElementById('currInvest')),
       invR: document.getElementById('currInvestRate').value,
       yGov: document.getElementById('yearsGov').value,
-      sGov: document.getElementById('govSalary').value,
+      sGov: parseMoneyInput(document.getElementById('govSalary')),
       yLab: document.getElementById('yearsLab').value,
-      sLab: document.getElementById('labSalary').value,
+      sLab: parseMoneyInput(document.getElementById('labSalary')),
       lMode: document.getElementById('labInsMode').value,
       oldOn: document.getElementById('enableOldLabPen').checked ? 1 : 0,
       oldY: document.getElementById('oldLabYears').value,
-      oldW: document.getElementById('oldLabAvgWage').value,
+      oldW: parseMoneyInput(document.getElementById('oldLabAvgWage')),
       yNat: document.getElementById('yearsNat').value,
-      sLabP: document.getElementById('labPenSalary').value,
+      sLabP: parseMoneyInput(document.getElementById('labPenSalary')),
       rLabP: document.getElementById('labRate').value,
-      cost: document.getElementById('targetCost').value,
+      cost: parseMoneyInput(document.getElementById('targetCost')),
       tOn: document.getElementById('enableTour').checked ? 1 : 0,
-      tAnn: document.getElementById('tourAnnual').value,
+      tAnn: parseMoneyInput(document.getElementById('tourAnnual')),
       tY: document.getElementById('tourYears').value,
       lOn: document.getElementById('enableLTC').checked ? 1 : 0,
-      lMon: document.getElementById('ltcMonthly').value,
+      lMon: parseMoneyInput(document.getElementById('ltcMonthly')),
       lY: document.getElementById('ltcYears').value,
       mOn: document.getElementById('enableMed').checked ? 1 : 0,
-      mFix: document.getElementById('medFixed').value,
+      mFix: parseMoneyInput(document.getElementById('medFixed')),
       stress: document.getElementById('stressMode').checked ? 1 : 0,
       sliderR: document.getElementById('customRateSlider').value
     };
@@ -1723,29 +1750,29 @@
         if (s.gender) document.getElementById('genderSelect').value = s.gender;
         if (s.lifeExp) document.getElementById('lifeExp').value = s.lifeExp;
         if (s.inf) document.getElementById('inflationRate').value = s.inf;
-        if (s.sav) document.getElementById('currSavings').value = s.sav;
-        if (s.inv) document.getElementById('currInvest').value = s.inv;
+        if (s.sav !== undefined) setMoneyInputValue('currSavings', s.sav);
+        if (s.inv !== undefined) setMoneyInputValue('currInvest', s.inv);
         if (s.invR) document.getElementById('currInvestRate').value = s.invR;
         if (s.yGov) document.getElementById('yearsGov').value = s.yGov;
-        if (s.sGov) document.getElementById('govSalary').value = s.sGov;
+        if (s.sGov !== undefined) setMoneyInputValue('govSalary', s.sGov);
         if (s.yLab) document.getElementById('yearsLab').value = s.yLab;
-        if (s.sLab) document.getElementById('labSalary').value = s.sLab;
+        if (s.sLab !== undefined) setMoneyInputValue('labSalary', s.sLab);
         if (s.lMode) document.getElementById('labInsMode').value = s.lMode;
         if (s.oldOn !== undefined) document.getElementById('enableOldLabPen').checked = s.oldOn === 1;
         if (s.oldY) document.getElementById('oldLabYears').value = s.oldY;
-        if (s.oldW) document.getElementById('oldLabAvgWage').value = s.oldW;
+        if (s.oldW !== undefined) setMoneyInputValue('oldLabAvgWage', s.oldW);
         if (s.yNat) document.getElementById('yearsNat').value = s.yNat;
-        if (s.sLabP) document.getElementById('labPenSalary').value = s.sLabP;
+        if (s.sLabP !== undefined) setMoneyInputValue('labPenSalary', s.sLabP);
         if (s.rLabP) document.getElementById('labRate').value = s.rLabP;
-        if (s.cost) document.getElementById('targetCost').value = s.cost;
+        if (s.cost !== undefined) setMoneyInputValue('targetCost', s.cost);
         if (s.tOn !== undefined) document.getElementById('enableTour').checked = s.tOn === 1;
-        if (s.tAnn) document.getElementById('tourAnnual').value = s.tAnn;
+        if (s.tAnn !== undefined) setMoneyInputValue('tourAnnual', s.tAnn);
         if (s.tY) document.getElementById('tourYears').value = s.tY;
         if (s.lOn !== undefined) document.getElementById('enableLTC').checked = s.lOn === 1;
-        if (s.lMon) document.getElementById('ltcMonthly').value = s.lMon;
+        if (s.lMon !== undefined) setMoneyInputValue('ltcMonthly', s.lMon);
         if (s.lY) document.getElementById('ltcYears').value = s.lY;
         if (s.mOn !== undefined) document.getElementById('enableMed').checked = s.mOn === 1;
-        if (s.mFix) document.getElementById('medFixed').value = s.mFix;
+        if (s.mFix !== undefined) setMoneyInputValue('medFixed', s.mFix);
         if (s.stress !== undefined) document.getElementById('stressMode').checked = s.stress === 1;
         if (s.sliderR) document.getElementById('customRateSlider').value = s.sliderR;
       } catch (e) {
@@ -1759,7 +1786,12 @@
     updateCustomRateDisplay(rate);
   });
 
-  document.querySelectorAll('input, select').forEach(el => {
+  // 綁定全站一般欄位與千分位金額欄位
+  document.querySelectorAll('.money-input').forEach(el => {
+    bindMoneyInputEvents(el);
+  });
+
+  document.querySelectorAll('input:not(.money-input), select').forEach(el => {
     if (el.id !== 'customRateSlider') {
       el.addEventListener('input', calculateAll);
       el.addEventListener('change', calculateAll);
@@ -1768,82 +1800,10 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     restoreStateFromUrl();
+    // 確保初始所有金額欄位格式正確
+    document.querySelectorAll('.money-input').forEach(el => formatInputThousands(el));
     calculateAll();
   });
-</script>
-<!-- 理財工具智慧同步備援＋每次強制驗證版 Firebase 通行碼鎖（一整包貼在 </body> 正上方） -->
-<div id="fb-lock-overlay" style="position:fixed !important;inset:0 !important;background:#F7F3EE !important;z-index:2147483647 !important;display:flex !important;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;">
-  <div style="background:#FFF;border:1px solid #E2D6C8;border-radius:16px;padding:30px 24px;width:100%;max-width:360px;text-align:center;box-shadow:0 8px 25px rgba(62,51,42,0.08);">
-    <h2 style="margin:0 0 8px;color:#3E332A;font-size:1.25rem;">理財規劃工具驗證</h2>
-    <p style="margin:0 0 18px;color:#7D6E63;font-size:0.88rem;">請輸入專屬通行碼以開啟工具</p>
-    <input type="password" id="fb-pass-input" placeholder="請輸入通行碼" style="width:100%;padding:12px;border:1px solid #E2D6C8;border-radius:8px;font-size:1rem;text-align:center;letter-spacing:2px;margin-bottom:12px;box-sizing:border-box;outline:none;" onkeyup="if(event.key==='Enter') window.verifyFbPass()">
-    <div id="fb-pass-err" style="color:#B85D5D;font-size:0.82rem;margin-bottom:10px;display:none;">通行碼錯誤，請重新確認</div>
-    <button onclick="window.verifyFbPass()" style="width:100%;padding:12px;background:#8C6D53;color:#FFF;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;">確認進入</button>
-  </div>
-</div>
-
-<script type="module">
-  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const fbConfig = {
-    apiKey: "AIzaSyC9h2yeUnVWmtWWC45jlmDClE1THX3kHhQ",
-    authDomain: "financial-retirement-inherit.firebaseapp.com",
-    projectId: "financial-retirement-inherit",
-    storageBucket: "financial-retirement-inherit.firebasestorage.app",
-    messagingSenderId: "223910755502",
-    appId: "1:223910755502:web:f6c5e4a1bb54ee3e45813f",
-    measurementId: "G-0BN6752G91"
-  };
-
-  // 僅在「全新手機從未連過網」且「當下又剛好斷網」時的初始預設碼
-  const INITIAL_DEFAULT_PASS = "1234";
-  const BACKUP_KEY = "finance_synced_backup_pass";
-
-  const app = getApps().length ? getApps()[0] : initializeApp(fbConfig);
-  const db = getFirestore(app);
-  const passDocRef = doc(db, "site_passwords", "global");
-
-  window.verifyFbPass = async () => {
-    const errEl = document.getElementById("fb-pass-err");
-    const inputPass = document.getElementById("fb-pass-input").value.trim();
-    errEl.style.display = "none";
-
-    if (!inputPass) {
-      errEl.textContent = "請先輸入通行碼";
-      errEl.style.display = "block";
-      return;
-    }
-
-    // 優先讀取手機先前同步過來的最新雲端密碼作為斷網備援
-    let validPass = localStorage.getItem(BACKUP_KEY) || INITIAL_DEFAULT_PASS;
-
-    try {
-      // 3 秒內向 Firebase 取得最新主密碼
-      const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 3000));
-      const snap = await Promise.race([getDoc(passDocRef), timeoutPromise]);
-
-      if (snap.exists() && snap.data().passcode) {
-        validPass = String(snap.data().passcode);
-        // 只要成功連上雲端，自動把最新主密碼同步更新到本機備援庫
-        localStorage.setItem(BACKUP_KEY, validPass);
-      } else {
-        await setDoc(passDocRef, { passcode: validPass });
-        localStorage.setItem(BACKUP_KEY, validPass);
-      }
-    } catch (e) {
-      // 斷網或訊號極差時，自動沿用 validPass（即上次連網同步的最新主密碼）
-    }
-
-    // 每次打開網頁都必須手動輸入並核對成功才會放行
-    if (inputPass === validPass) {
-      const overlay = document.getElementById("fb-lock-overlay");
-      if (overlay) overlay.style.setProperty("display", "none", "important");
-    } else {
-      errEl.textContent = "通行碼錯誤，請重新確認";
-      errEl.style.display = "block";
-    }
-  };
 </script>
 
 </body>
