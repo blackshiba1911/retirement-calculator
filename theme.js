@@ -26,8 +26,8 @@
       subCard: '#F1F5F9',
       inputBg: '#FFFFFF',
       border: '#E2E8F0',
-      text: '#1E293B',
-      subText: '#64748B',
+      text: '#0F172A',
+      subText: '#475569',
       accent: '#2563EB',
       accentText: '#FFFFFF',
       chartPalette: ['#DBEAFE', '#BFDBFE', '#93C5FD', '#60A5FA', '#3B82F6', '#2563EB', '#1D4ED8', '#1E40AF']
@@ -43,7 +43,7 @@
       inputBg: '#F8FAFC',
       border: '#CBD5E1',
       text: '#0F172A',
-      subText: '#475569',
+      subText: '#334155',
       accent: '#1E3A5F',
       accentText: '#FFFFFF',
       chartPalette: ['#CBD5E1', '#94A3B8', '#64748B', '#475569', '#334155', '#1E3A5F', '#2C5282', '#3B82F6']
@@ -58,8 +58,8 @@
       subCard: '#EBF2EC',
       inputBg: '#FAFCFA',
       border: '#D0DFD3',
-      text: '#233D32',
-      subText: '#526E5E',
+      text: '#1E352B',
+      subText: '#486354',
       accent: '#4A7C59',
       accentText: '#FFFFFF',
       chartPalette: ['#D8E8DC', '#BFD9C6', '#A3C9AE', '#85B895', '#68A67D', '#4A7C59', '#3A6347', '#2B4B35']
@@ -76,7 +76,6 @@
     const t = THEMES[themeKey] || THEMES.latte;
     localStorage.setItem(STORAGE_KEY, themeKey);
 
-    // 同時支援自訂 CSS 變數、Tailwind 結構與通用表單元素（保留 #FACC15 / #FEF08A 缺口亮黃區塊）
     styleEl.textContent = `
       :root {
         --bg-main: ${t.bg};
@@ -84,8 +83,11 @@
         --bg-sub: ${t.subCard};
         --border-color: ${t.border};
         --text-main: ${t.text};
+        --text-primary: ${t.text};
         --text-sub: ${t.subText};
+        --text-secondary: ${t.subText};
         --accent-color: ${t.accent};
+        --primary: ${t.accent};
       }
 
       html, body {
@@ -99,7 +101,7 @@
         background-color: ${t.header} !important;
         border-color: ${t.border} !important;
       }
-      header h1, header h2, header p, header span, .header h1, .header p {
+      header h1, header h2, header p, header span, header div, .header h1, .header p {
         color: ${t.headerText} !important;
       }
 
@@ -110,10 +112,9 @@
       .bg-white, [class*="bg-[#FFF"] {
         background-color: ${t.card} !important;
         border-color: ${t.border} !important;
-        color: ${t.text} !important;
       }
 
-      /* 次級底色區塊、表頭、表尾與淺色底（排除亮黃缺口與切換器本身） */
+      /* 次級底色區塊、表頭、表尾與淺色底 */
       thead tr, tfoot tr,
       .bg-\\[\\#F5EFE6\\], .bg-\\[\\#FAF6F0\\], .bg-\\[\\#F3ECE2\\],
       .bg-slate-50, .bg-slate-100, .bg-gray-50, .bg-gray-100, .bg-stone-50, .bg-amber-50 {
@@ -121,13 +122,22 @@
         border-color: ${t.border} !important;
       }
 
-      /* 所有文字與標籤 */
-      h1, h2, h3, h4, strong, th, td {
-        color: ${t.text};
+      /* 強制統一所有一般文字顏色（確保高對比清晰） */
+      main h1, main h2, main h3, main h4, main p, main span, main div,
+      main strong, main b, main th, main td, main li {
+        color: ${t.text} !important;
       }
-      label, small, .text-xs, .text-slate-500, .text-slate-600, .text-gray-500, .text-gray-600,
-      .text-\\[\\#7A6557\\], .text-\\[\\#8C6D59\\], .text-\\[\\#6E5A4F\\] {
+
+      /* 次要說明文字與表單標籤 */
+      main label, main small, main .text-xs,
+      main [class*="text-slate-"], main [class*="text-gray-"], main [class*="text-stone-"],
+      main [class*="text-[#7A6557]"], main [class*="text-[#8C6D59]"], main [class*="text-[#6E5A4F]"] {
         color: ${t.subText} !important;
+      }
+
+      /* 強調主色文字（如重點數字） */
+      main [class*="text-blue-"], main [class*="text-indigo-"], main [class*="text-amber-"], main [class*="text-teal-"] {
+        color: ${t.accent} !important;
       }
 
       /* 強制保留缺口亮黃底 + 深藍字不被覆寫 */
@@ -160,12 +170,17 @@
         accent-color: ${t.accent} !important;
       }
 
-      /* 主按鈕（排除重置/刪除等白底次要按鈕與切換器） */
+      /* 主按鈕（白字不被覆寫） */
       button.bg-\\[\\#8C6239\\], button.bg-\\[\\#B3835C\\],
       button[class*="bg-blue-"], button[class*="bg-indigo-"], button[class*="bg-amber-"], button[class*="bg-teal-"],
       .btn-primary {
         background-color: ${t.accent} !important;
         border-color: ${t.accent} !important;
+        color: ${t.accentText} !important;
+      }
+      button.bg-\\[\\#8C6239\\] *, button.bg-\\[\\#B3835C\\] *,
+      button[class*="bg-blue-"] *, button[class*="bg-indigo-"] *, button[class*="bg-amber-"] *, button[class*="bg-teal-"] *,
+      .btn-primary * {
         color: ${t.accentText} !important;
       }
 
